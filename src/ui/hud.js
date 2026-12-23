@@ -1,5 +1,4 @@
 import { LEVELS } from '../config/quality.js';
-import { HULL } from '../config/combat.js';
 import { ENEMIES } from '../enemies/registry.js';
 
 const $ = (id) => document.getElementById(id);
@@ -16,7 +15,8 @@ export function createHud({ onStress, onPause, onMute, onExit }) {
   return {
     update(quality, game) {
       set('fps', `${Math.round(quality.fps)} fps · ${LEVELS[quality.level].name}`);
-      set('hull', '♥'.repeat(game.ship.hull) + '♡'.repeat(HULL - game.ship.hull));
+      set('hull', '♥'.repeat(game.ship.hull) + '♡'.repeat(game.ship.maxHull - game.ship.hull) +
+        (game.ship.shield ? ' ◈' : ''));
       set('score', String(game.score));
       let hp = 0, max = 0;
       for (const e of game.enemies.items) {

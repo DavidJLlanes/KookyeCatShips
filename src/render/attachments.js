@@ -7,6 +7,9 @@ const gun = () => new Graphics()
 const pod = () => new Graphics()
   .roundRect(-3, -6, 6, 12, 2).fill(0x56627f).stroke({ width: 1.5, color: 0xc3cee8 })
   .circle(0, -6, 2.5).fill(0xff8a2a);
+const barrel = () => new Graphics()
+  .roundRect(-4, -8, 8, 16, 2).fill(0x8d9cc0).stroke({ width: 1.5, color: 0xeef3ff })
+  .rect(-2, -14, 4, 7).fill(0xff8a2a);
 const emitter = () => new Graphics()
   .poly([0, -12, 8, 0, 0, 12, -8, 0]).fill({ color: 0x0d2b55 }).stroke({ width: 2, color: 0x5fd8ff })
   .circle(0, 0, 3.5).fill(0xffffff);
@@ -27,6 +30,7 @@ export function createAttachments() {
     add('missiles', 1, pod, s * 17, 20);
     add('missiles', 3, pod, s * 28, 22);
   }
+  add('central', 2, barrel, 0, -30);
   add('laser', 1, emitter, 0, 2);
   return {
     root,

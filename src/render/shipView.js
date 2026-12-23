@@ -2,6 +2,7 @@ import { Container, Sprite, Graphics } from '../../vendor/pixi.min.js';
 import { BOX, CENTER, ENGINES } from '../ship/art.js';
 import { SHIP } from '../config/ship.js';
 import { createAttachments } from './attachments.js';
+import { createCompanions } from './companions.js';
 
 /** La nave con sus llamas, sus piezas acopladas y el rayo. */
 export function createShipView(textures) {
@@ -23,6 +24,8 @@ export function createShipView(textures) {
     .rect(-3, -1000, 6, 960).fill(0xffffff);
   beam.blendMode = 'add';
   root.addChild(beam, ...flames, body, extras.root);
+  const friends = createCompanions();
+  root.addChild(friends.root);
   let t = 0;
   return {
     root,
@@ -36,6 +39,7 @@ export function createShipView(textures) {
       beam.visible = ship.beam > 0;
       beam.scale.x = 0.85 + Math.sin(t * 60) * 0.15;
       extras.update(ship.weapons, dt);
+      friends.update(ship, t);
       const boost = ship.y < ship.py ? 1.35 : 1;
       flames.forEach((f, i) => { f.width = 9; f.height = (24 + Math.sin(t * 45 + i) * 3) * boost; });
     },

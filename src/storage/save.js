@@ -1,12 +1,23 @@
+import { freshCampaign } from '../core/campaign.js';
+
 const KEY = 'kookyecat-ships';
-export const VERSION = 1;
-const fresh = () => ({ version: VERSION, missions: {}, seen: {}, muted: false });
+export const VERSION = 2;
+const fresh = () => ({ version: VERSION, missions: {}, seen: {}, muted: false, campaign: freshCampaign() });
+
+/** La versión 1 no tenía viaje: se conservan récords y se convierten en cristales. */
+function migrate(data) {
+  if (data?.version === 1) {
+    const out = { ...fresh(), ...data, version: VERSION, campaign: freshCampaign() };
+    out.campaign.crystals = Object.values(out.missions).reduce((n, m) => n + Math.floor(m.best / 100), 0);
+    return out;
+  }
+  return data?.version === VERSION ? { ...fresh(), ...data } : fresh();
+}
 
 /** Progreso en este dispositivo. Si el almacenamiento falla (modo privado), se juega sin guardar. */
 export function loadSave(storage = globalThis.localStorage) {
   try {
-    const data = JSON.parse(storage.getItem(KEY));
-    return data?.version === VERSION ? { ...fresh(), ...data } : fresh();
+    return migrate(JSON.parse(storage.getItem(KEY)));
   } catch {
     return fresh();
   }

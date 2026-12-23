@@ -1,5 +1,5 @@
 import { touches } from './hits.js';
-import { HULL, MAX_WEAPON_LEVEL, PICKUP_SPEED } from '../config/combat.js';
+import { MAX_WEAPON_LEVEL, PICKUP_SPEED } from '../config/combat.js';
 import { WORLD_W } from '../config/world.js';
 
 export function dropPickup(g, kind) {
@@ -8,7 +8,7 @@ export function dropPickup(g, kind) {
 }
 
 export function applyPickup(ship, kind) {
-  if (kind === 'repair') ship.hull = Math.min(HULL, ship.hull + 2);
+  if (kind === 'repair') ship.hull = Math.min(ship.maxHull, ship.hull + 2);
   else ship.weapons[kind] = Math.min(MAX_WEAPON_LEVEL, (ship.weapons[kind] || 0) + 1);
 }
 

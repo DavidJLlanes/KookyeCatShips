@@ -1,60 +1,66 @@
-import { MISSIONS } from '../levels/index.js';
-import { HULL } from '../config/combat.js';
-import { starsFor, record } from '../core/progress.js';
 import { writeSave } from '../storage/save.js';
-import { createMenu } from '../ui/menu.js';
-import { createEnd } from '../ui/end.js';
+import { createMapView } from '../ui/mapView.js';
+import { createPanel } from '../ui/panel.js';
 import { createComic } from '../ui/comic.js';
+import { openNode } from '../screens/node.js';
+import { openFleet } from '../screens/fleet.js';
+import { startMission, endMission, newVoyage } from './mission.js';
 import intro from '../story/intro.js';
 import outro from '../story/outro.js';
 
-/** Qué pantalla toca: historia, menú, partida o resultado. */
+/** Qué pantalla toca: historia, mapa, partida o resultado. */
 export function createFlow({ game, save, input, onStart }) {
-  let state = 'menu', index = 0, wait = 0;
-  const comic = createComic();
+  let state = 'map', node = null, wait = 0;
+  const comic = createComic(), panel = createPanel();
+  const persist = () => writeSave(save);
   const clear = () => Object.assign(input, { touching: false, source: 'none', drag: { x: 0, y: 0 } });
-  const menu = createMenu({ missions: MISSIONS, onPlay: (i) => play(i), onStory: () => story(intro, 'intro', toMenu) });
-  const end = createEnd({ onNext: () => play(index + 1), onRetry: () => play(index), onMenu: () => toMenu() });
+  const map = createMapView({
+    onNode: (n) => openNode(context(), n),
+    onFleet: () => { map.hide(); openFleet(context()); },
+    onStory: () => story(intro, 'intro', toMap),
+  });
+  const context = () => { map.hide(); return { panel, save, persist, done: toMap, play }; };
 
-  function toMenu() {
-    state = 'menu';
-    menu.show(save);
+  function toMap() {
+    state = 'map';
+    panel.hide();
+    map.show(save);
   }
   function story(panels, key, then) {
     state = 'comic';
-    menu.hide();
-    comic.show(panels, () => { save.seen[key] = true; writeSave(save); then(); });
+    map.hide();
+    comic.show(panels, () => { save.seen[key] = true; persist(); then(); });
   }
-  function play(i) {
-    index = i;
-    wait = 0;
+  function play(next) {
+    [node, wait, state] = [next, 0, 'playing'];
     clear();
-    menu.hide();
-    game.reset(MISSIONS[i]);
+    map.hide();
+    panel.hide();
+    startMission(game, save, node);
     onStart();
-    state = 'playing';
   }
   function finish() {
-    const won = game.status === 'won';
-    const stars = starsFor(won, game.ship.hull, HULL);
-    if (won) record(save, MISSIONS[index].id, { score: game.score, stars });
-    writeSave(save);
-    const result = () => {
-      state = 'end';
-      end.show({ won, stars, score: game.score, hasNext: index < MISSIONS.length - 1 });
+    const result = endMission(game, save, node);
+    persist();
+    const show = () => {
+      state = 'map';
+      const boss = result.won && node.type === 'boss';
+      const actions = [{ label: boss ? 'Ver el mapa' : 'Continuar', run: toMap }];
+      if (boss) actions.push({ label: 'Nueva travesía (conservas mejoras)', run: () => { newVoyage(save); persist(); toMap(); } });
+      panel.show({ ...result, actions });
     };
-    if (won && MISSIONS[index].boss && !save.seen.outro) story(outro, 'outro', result);
-    else result();
+    if (result.won && node.type === 'boss' && !save.seen.outro) story(outro, 'outro', show);
+    else { state = 'result'; show(); }
   }
 
-  if (save.seen.intro) toMenu();
-  else story(intro, 'intro', () => play(0));
+  if (save.seen.intro) toMap();
+  else story(intro, 'intro', toMap);
 
   return {
     get playing() { return state === 'playing'; },
-    /** El juego se detiene en el menú y en las viñetas. */
-    get blocking() { return state === 'menu' || state === 'comic'; },
-    exit() { clear(); toMenu(); },
+    /** El juego se detiene en el mapa, sus ventanas y las viñetas. */
+    get blocking() { return state === 'map' || state === 'comic'; },
+    exit() { clear(); toMap(); },
     update(dt) {
       if (state !== 'playing' || game.status === 'play') return;
       wait += dt; // un momento para ver la última explosión

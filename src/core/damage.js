@@ -14,13 +14,19 @@ export function damageEnemy(g, e, amount) {
   g.events.push({ type: 'boom', x: e.x, y: e.y, size: ENEMIES[e.type].radius });
 }
 
-/** Un golpe resta casco y un nivel del arma extra más reciente. */
+/** Un golpe resta casco y un nivel recogido; lo comprado en el taller no se pierde. */
 export function hurtShip(g) {
   const { ship } = g;
   if (ship.safe > 0 || g.status !== 'play') return;
-  ship.hull--;
   ship.safe = INVULNERABLE;
-  const extra = Object.keys(ship.weapons).filter((id) => id !== 'central').pop();
+  if (ship.shield > 0) {
+    ship.shield--;
+    g.events.push({ type: 'hit', x: ship.x, y: ship.y });
+    return;
+  }
+  ship.hull--;
+  ship.hits++;
+  const extra = Object.keys(ship.weapons).filter((id) => ship.weapons[id] > (ship.base[id] || 0)).pop();
   if (extra && --ship.weapons[extra] <= 0) delete ship.weapons[extra];
   if (!ship.weapons.laser) ship.beam = 0;
   g.events.push({ type: 'hurt', x: ship.x, y: ship.y });

@@ -16,7 +16,7 @@
 - Varias misiones y un jefe por partes.
 - Lista cuando: se puede jugar de principio a fin.
 
-## Fase 4. El viaje
+## Fase 4. El viaje (hecha, pendiente de probar)
 - Mapa con elección de rutas, taller, flota y progreso guardado.
 - Lista cuando: el progreso se conserva entre sesiones.
 
