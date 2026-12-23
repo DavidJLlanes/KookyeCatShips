@@ -1,4 +1,4 @@
-import { Container, Sprite } from '../../vendor/pixi.min.mjs';
+import { Container, Sprite } from '../../vendor/pixi.min.js';
 
 /** Un sprite fijo por cada hueco de la reserva: solo se mueven y se ocultan. */
 export function createBulletLayer(pool, texture, width = 12, height = 32) {

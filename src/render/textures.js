@@ -1,4 +1,4 @@
-import { Texture } from '../../vendor/pixi.min.mjs';
+import { Texture } from '../../vendor/pixi.min.js';
 import { shipSvg, BOX } from '../ship/art.js';
 import { SHIP } from '../config/ship.js';
 import { paintBolt, paintFlame, paintStars, paintNebula } from './paint.js';

@@ -4,6 +4,3 @@ RedirectMatch 404 "/tests/"
 <IfModule mod_headers.c>
   Header set Cache-Control "no-cache"
 </IfModule>
-<IfModule mod_mime.c>
-  AddType text/javascript .mjs
-</IfModule>

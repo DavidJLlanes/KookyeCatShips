@@ -1,4 +1,4 @@
-import { Application, Container, Graphics } from '../../vendor/pixi.min.mjs';
+import { Application, Container, Graphics } from '../../vendor/pixi.min.js';
 import { WORLD_W, MIN_H, MAX_H } from '../config/world.js';
 import { LEVELS } from '../config/quality.js';
 

@@ -1,4 +1,4 @@
-import { Container, Sprite } from '../../vendor/pixi.min.mjs';
+import { Container, Sprite } from '../../vendor/pixi.min.js';
 import { BOX, CENTER, ENGINES } from '../ship/art.js';
 import { SHIP } from '../config/ship.js';
 

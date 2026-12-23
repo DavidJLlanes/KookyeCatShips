@@ -1,4 +1,4 @@
-import { Container, Sprite, TilingSprite } from '../../vendor/pixi.min.mjs';
+import { Container, Sprite, TilingSprite } from '../../vendor/pixi.min.js';
 import { WORLD_W, MAX_H } from '../config/world.js';
 
 const SPEEDS = [22, 55, 120];
