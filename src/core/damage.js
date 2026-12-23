@@ -10,6 +10,7 @@ export function damageEnemy(g, e, amount) {
   e.flash = 0.08;
   if (e.hp > 0) return;
   g.enemies.free(e);
+  ENEMIES[e.type].onDeath?.(g, e);
   g.score += ENEMIES[e.type].score;
   g.events.push({ type: 'boom', x: e.x, y: e.y, size: ENEMIES[e.type].radius });
 }

@@ -5,11 +5,12 @@ import { createComic } from '../ui/comic.js';
 import { openNode } from '../screens/node.js';
 import { openFleet } from '../screens/fleet.js';
 import { openSettings } from '../screens/settings.js';
+import { openStages } from '../screens/stages.js';
+import { STAGES } from '../journey/stages.js';
 import { showTitle } from '../ui/title.js';
 import { showBanner } from '../ui/banner.js';
 import { startMission, endMission, newVoyage } from './mission.js';
-import intro from '../story/intro.js';
-import outro from '../story/outro.js';
+import { storyFor } from '../story/index.js';
 
 /** Qué pantalla toca: historia, mapa, partida o resultado. */
 export function createFlow({ game, save, input, onStart, onSettings }) {
@@ -20,17 +21,25 @@ export function createFlow({ game, save, input, onStart, onSettings }) {
   const map = createMapView({
     onNode: (n) => openNode(context(), n),
     onFleet: () => { map.hide(); openFleet(context()); },
-    onStory: () => story(intro, 'intro', toMap),
+    onStory: () => story(storyFor(stage(), 'intro'), toMap),
+    onStages: () => openStages(context()),
     onSettings: () => openSettings(context()),
   });
-  const context = () => { map.hide(); return { panel, save, persist, done: toMap, play }; };
+  const context = () => { map.hide(); return { panel, save, persist, done: toMap, play, goTo }; };
 
+  const stage = () => save.campaign.stage || 0;
+  /** Entra en una etapa: cuenta su historia la primera vez. */
+  function goTo() {
+    const first = storyFor(stage(), 'intro');
+    if (save.seen[first.key]) toMap();
+    else story(first, toMap);
+  }
   function toMap() {
     state = 'map';
     panel.hide();
     map.show(save);
   }
-  function story(panels, key, then) {
+  function story({ panels, key }, then) {
     state = 'comic';
     map.hide();
     comic.show(panels, () => { save.seen[key] = true; persist(); then(); });
@@ -51,14 +60,17 @@ export function createFlow({ game, save, input, onStart, onSettings }) {
       state = 'map';
       const boss = result.won && node.type === 'boss';
       const actions = [{ label: boss ? 'Ver el mapa' : 'Continuar', run: toMap }];
-      if (boss) actions.push({ label: 'Nueva travesía (conservas mejoras)', run: () => { newVoyage(save); persist(); toMap(); } });
+      const voyage = (label, to) => ({ label, run: () => { newVoyage(save, to); persist(); goTo(); } });
+      if (boss && stage() < STAGES.length - 1) actions.unshift(voyage('Siguiente etapa', stage() + 1));
+      if (boss) actions.push(voyage('Repetir la etapa (conservas mejoras)', stage()));
       panel.show({ ...result, actions });
     };
-    if (result.won && node.type === 'boss' && !save.seen.outro) story(outro, 'outro', show);
+    const ending = storyFor(stage(), 'outro');
+    if (result.won && node.type === 'boss' && !save.seen[ending.key]) story(ending, show);
     else { state = 'result'; show(); }
   }
 
-  showTitle(() => (save.seen.intro ? toMap() : story(intro, 'intro', toMap)));
+  showTitle(goTo);
 
   return {
     get playing() { return state === 'playing'; },

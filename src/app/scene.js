@@ -25,6 +25,7 @@ export function createScene(view, textures, game) {
   return {
     events(list) { shake = Math.max(shake, react(list, particles)); },
     clear: () => particles.clear(),
+    tint: (color) => sky.tint(color),
     jump: () => { warp = 1; }, // las estrellas se aceleran al llegar
     draw(alpha, dt) {
       warp = Math.max(0, warp - dt);

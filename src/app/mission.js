@@ -1,10 +1,11 @@
 import { MISSIONS } from '../levels/index.js';
+import { STAGES } from '../journey/stages.js';
 import { PILOTS } from '../journey/pilots.js';
 import { finishMission, loadout, freshCampaign, maxHull } from '../core/campaign.js';
 import { starsFor, record } from '../core/progress.js';
 
 export function startMission(game, save, node) {
-  game.reset(MISSIONS.find((m) => m.id === node.mission), loadout(save.campaign));
+  game.reset(MISSIONS.find((m) => m.id === node.mission), loadout(save.campaign), STAGES[save.campaign.stage || 0].tough);
 }
 
 /** Apunta el resultado y devuelve lo que hay que contar al jugador. */
@@ -26,8 +27,8 @@ export function endMission(game, save, node) {
 }
 
 /** Tras vencer al jefe se puede volver a recorrer la etapa con todo lo ganado. */
-export function newVoyage(save) {
+export function newVoyage(save, stage = save.campaign.stage || 0) {
   const { crystals, upgrades, pilots } = save.campaign;
-  save.campaign = { ...freshCampaign(), crystals, upgrades, pilots };
+  save.campaign = { ...freshCampaign(), stage, crystals, upgrades, pilots };
   save.campaign.hull = maxHull(save.campaign);
 }

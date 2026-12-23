@@ -24,8 +24,10 @@
 - Menús, transiciones, música, instalación en el móvil y juego sin conexión.
 - Lista cuando: se siente un juego terminado.
 
-## Fase 6. Más contenido
-- Nuevas etapas, enemigos, jefes y armas.
+## Fase 6. Más contenido (hecha, pendiente de probar)
+- 3 etapas (18 misiones), 3 jefes, 4 enemigos nuevos, plasma, 4 pilotos nuevos y su historia.
+- Para añadir otra etapa: misiones en `src/levels/`, una entrada en `src/journey/stages.js`
+  y sus viñetas en `src/story/stages.js`.
 
 ## Despliegue (cuando la fase 1 esté en el repositorio)
 La carpeta `naves` no hace falta crearla: la crea `git clone`.

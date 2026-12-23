@@ -3,26 +3,30 @@ import { UPGRADES, REPAIR_COST } from '../journey/upgrades.js';
 import { HULL } from '../config/combat.js';
 
 export const freshCampaign = () =>
-  ({ at: null, safe: null, cleared: [], hull: HULL, crystals: 0, upgrades: {}, pilots: [] });
+  ({ stage: 0, at: null, safe: null, cleared: [], hull: HULL, crystals: 0, upgrades: {}, pilots: [] });
 
 export const maxHull = (c) => HULL + (c.upgrades.hull || 0);
-export const nextIds = (c) => (c.at ? nodeById(c.at).next : ['start']);
+export const nextIds = (c) => (c.at ? nodeById(c.stage, c.at).next : ['start']);
 export const isDone = (c, id) => c.cleared.includes(id);
 
 /** Llegar a un sistema ya superado o resuelto. Los talleres son puntos seguros. */
 export function arrive(c, id) {
   if (!isDone(c, id)) c.cleared.push(id);
   c.at = id;
-  if (nodeById(id).type === 'shop') c.safe = id;
+  if (nodeById(c.stage, id).type === 'shop') c.safe = id;
 }
 
 /** Resultado de una misión: lo reunido se conserva siempre; al caer se vuelve al punto seguro. */
 export function finishMission(c, node, { won, score, hull }) {
-  const crystals = Math.floor(score / 100) * (won && node.type === 'elite' ? 2 : 1);
+  const bonus = (won && node.type === 'elite' ? 2 : 1) * (c.pilots.includes('iris') ? 1.25 : 1);
+  const crystals = Math.floor(Math.floor(score / 100) * bonus);
   c.crystals += crystals;
   const pilot = won && node.pilot && !c.pilots.includes(node.pilot) ? node.pilot : null;
   if (pilot) c.pilots.push(pilot);
-  if (won) { c.hull = hull; arrive(c, node.id); }
+  if (won) {
+    c.hull = Math.min(maxHull(c), hull + (c.pilots.includes('teo') ? 1 : 0));
+    arrive(c, node.id);
+  }
   else { c.hull = maxHull(c); c.at = c.safe; }
   return { crystals, pilot };
 }
@@ -54,9 +58,10 @@ export function applyEvent(c, event) {
 
 /** Con qué sale la nave a una misión. */
 export function loadout(c) {
-  const { central = 0, spread, missiles, laser } = c.upgrades;
+  const { central = 0, spread, missiles, laser, plasma } = c.upgrades;
   const weapons = { central: 1 + central };
-  Object.entries({ spread, missiles, laser }).forEach(([id, lv]) => { if (lv) weapons[id] = lv; });
-  if (c.pilots.includes('nova')) weapons.drone = 1;
-  return { hull: c.hull, maxHull: maxHull(c), weapons, shield: c.pilots.includes('bruno') ? 1 : 0 };
+  Object.entries({ spread, missiles, laser, plasma }).forEach(([id, lv]) => { if (lv) weapons[id] = lv; });
+  const count = (...ids) => ids.filter((id) => c.pilots.includes(id)).length;
+  if (count('nova', 'vega')) weapons.drone = count('nova', 'vega');
+  return { hull: c.hull, maxHull: maxHull(c), weapons, shield: count('bruno', 'kai') };
 }

@@ -18,7 +18,7 @@ test('el núcleo del jefe solo se daña sin alas', () => {
 });
 
 for (const m of MISSIONS) {
-  test(`la misión "${m.name}" se puede terminar`, () => {
+  test(`la misión ${m.id} se puede terminar`, () => {
     const g = createGame(760, m);
     for (const id of ['spread', 'missiles', 'laser']) applyPickup(g.ship, id);
     for (let i = 0; i < 60 * 300 && g.status === 'play'; i++) {
@@ -33,3 +33,10 @@ for (const m of MISSIONS) {
   });
 }
 
+
+test('el plasma atraviesa y el cristal se parte', () => {
+  const g = createGame(700);
+  const c = spawnEnemy(g, 'crystal', 210);
+  damageEnemy(g, c, 99);
+  assert.equal(g.enemies.items.filter((e) => e.alive && e.type === 'splinter').length, 3);
+});

@@ -18,6 +18,7 @@ import { playEvents } from './audio/sfx.js';
 import { loadSave, writeSave } from './storage/save.js';
 import { registerWorker } from './pwa/register.js';
 import { ENEMIES } from './enemies/registry.js';
+import { STAGES } from './journey/stages.js';
 
 async function boot() {
   const host = document.getElementById('game');
@@ -30,7 +31,7 @@ async function boot() {
   const audio = createAudio(save);
   const scene = createScene(view, textures, game);
   const flow = createFlow({ game, save, input, onSettings: audio.refresh,
-    onStart: () => { scene.clear(); scene.jump(); } });
+    onStart: () => { scene.clear(); scene.jump(); scene.tint(STAGES[save.campaign.stage || 0].tint); } });
   const pause = createPause((on) => hud.setPaused(on), () => flow.playing);
   const hud = createHud({
     onPause: pause.toggle,

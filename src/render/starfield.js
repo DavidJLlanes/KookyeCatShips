@@ -19,6 +19,7 @@ export function createStarfield(textures) {
       y = y > MAX_H + 400 ? -400 : y + 12 * dt;
       nebula.position.set(WORLD_W * 0.65, y);
     },
+    tint(color) { nebula.tint = color; },
     setDensity(amount) {
       layers[0].visible = amount > 0.5;
       nebula.visible = amount > 0.5;

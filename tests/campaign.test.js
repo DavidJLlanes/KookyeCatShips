@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as C from '../src/core/campaign.js';
-import { NODES, nodeById } from '../src/journey/map.js';
+import { nodesFor, nodeById as at } from '../src/journey/map.js';
+import { STAGES, stageOpen } from '../src/journey/stages.js';
+import { PILOTS } from '../src/journey/pilots.js';
 import { MISSIONS } from '../src/levels/index.js';
 import { starsFor, record } from '../src/core/progress.js';
 import { loadSave, writeSave } from '../src/storage/save.js';
@@ -13,22 +15,32 @@ const memory = (value) => {
   return { getItem: (k) => map.get(k) ?? null, setItem: (k, v) => map.set(k, v) };
 };
 
-test('el mapa está bien conectado y sus misiones existen', () => {
-  const seen = new Set(['start']);
-  for (const n of NODES) {
-    if (n.mission) assert.ok(MISSIONS.some((m) => m.id === n.mission), n.mission);
-    for (const id of n.next) { assert.ok(nodeById(id)); seen.add(id); }
-  }
-  assert.equal(seen.size, NODES.length);
+test('cada etapa tiene el mapa conectado, sus misiones y sus pilotos', () => {
+  STAGES.forEach((_, stage) => {
+    const nodes = nodesFor(stage), seen = new Set(['start']);
+    for (const n of nodes) {
+      if (!['shop', 'event'].includes(n.type)) assert.ok(MISSIONS.some((m) => m.id === n.mission), n.id);
+      if (n.pilot) assert.ok(PILOTS[n.pilot], n.pilot);
+      for (const id of n.next) { assert.ok(at(stage, id)); seen.add(id); }
+    }
+    assert.equal(seen.size, nodes.length);
+  });
+});
+
+test('una etapa se abre al vencer al jefe anterior', () => {
+  const save = { missions: {} };
+  assert.equal(stageOpen(save, 1), false);
+  save.missions.m4 = { stars: 1 };
+  assert.deepEqual([stageOpen(save, 1), stageOpen(save, 2)], [true, false]);
 });
 
 test('ganar avanza y caer devuelve al punto seguro sin perder lo reunido', () => {
   const c = C.freshCampaign();
-  C.finishMission(c, nodeById('start'), { won: true, score: 2000, hull: 3 });
+  C.finishMission(c, at(0, 'start'), { won: true, score: 2000, hull: 3 });
   assert.deepEqual([c.at, c.hull, c.crystals], ['start', 3, 20]);
-  C.finishMission(c, nodeById('sos1'), { won: true, score: 1000, hull: 3 });
+  C.finishMission(c, at(0, 'sos1'), { won: true, score: 1000, hull: 3 });
   C.arrive(c, 'dock1');
-  C.finishMission(c, nodeById('fleet'), { won: false, score: 500, hull: 0 });
+  C.finishMission(c, at(0, 'fleet'), { won: false, score: 500, hull: 0 });
   assert.deepEqual([c.at, c.hull, c.crystals, c.pilots], ['dock1', 5, 35, ['nova']]);
 });
 

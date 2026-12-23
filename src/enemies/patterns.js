@@ -29,5 +29,11 @@ export const PATTERNS = {
       shoot(g, 'ring', e.x, e.y, Math.cos(a) * 165, Math.sin(a) * 165, 6);
     }
   },
+  cross(g, e) {
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2 + e.t * 0.6;
+      shoot(g, 'needle', e.x, e.y, Math.cos(a) * 190, Math.sin(a) * 190, 5);
+    }
+  },
   mine(g, e) { shoot(g, 'mine', e.x, e.y, 0, 60, 11); },
 };

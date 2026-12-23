@@ -12,8 +12,9 @@ export function resolveHits(g, dt) {
     const r = ENEMIES[e.type].radius;
     for (const b of g.bullets.items) {
       if (!e.alive) break;
-      if (!b.alive || !touches(b.x, b.y, e.x, e.y, r + 6)) continue;
-      g.bullets.free(b);
+      if (!b.alive || b.last === e || !touches(b.x, b.y, e.x, e.y, r + 6)) continue;
+      b.last = e; // el plasma no golpea dos veces al mismo
+      if (!b.pierce || --b.pierce <= 0) g.bullets.free(b);
       g.events.push({ type: 'hit', x: b.x, y: b.y });
       damageEnemy(g, e, b.damage);
     }

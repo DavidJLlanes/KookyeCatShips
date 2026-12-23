@@ -13,7 +13,7 @@ export function spawnEnemy(g, type, x) {
   const e = g.enemies.take();
   if (!e) return null;
   return Object.assign(e, { type, x, y: -40, px: x, py: -40, baseX: x, vx: 0, vy: 0, t: 0, locked: false,
-    hp: spec.hp, shield: spec.shield || 0, cool: spec.every * 0.6, volley: 0, flash: 0,
+    hp: spec.hp * g.tough, max: spec.hp * g.tough, dir: 0, shield: spec.shield || 0, cool: spec.every * 0.6, volley: 0, flash: 0,
     side: null, guarded: false });
 }
 

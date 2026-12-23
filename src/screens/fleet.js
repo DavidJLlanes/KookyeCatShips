@@ -4,13 +4,13 @@ import { shipSvg } from '../ship/art.js';
 /** La nave nodriza: gana un hangar ocupado con cada piloto. */
 function mothership(pilots) {
   const bays = Object.entries(PILOTS).map(([id, p], i) => {
-    const x = i ? 222 : 38, here = pilots.includes(id);
-    const ship = here ? shipSvg(0.22).replace('<svg ', `<svg x="${x + 16}" y="42" `) : '';
-    return `<rect x="${x}" y="34" width="100" height="100" rx="14" fill="#101a3d" stroke="${here ? p.color : '#2b3a6b'}" stroke-width="3"/>
-      ${ship}<text x="${x + 50}" y="154" text-anchor="middle" fill="#eef3ff" font-size="15">${here ? p.name : 'Vacío'}</text>`;
+    const x = 14 + (i % 2) * 120 + (i % 2) * 92, y = 14 + Math.floor(i / 2) * 118, here = pilots.includes(id);
+    const ship = here ? shipSvg(0.18).replace('<svg ', `<svg x="${x + 32}" y="${y + 6}" `) : '';
+    return `<rect x="${x}" y="${y}" width="120" height="86" rx="14" fill="#101a3d" stroke="${here ? p.color : '#2b3a6b'}" stroke-width="3"/>
+      ${ship}<text x="${x + 60}" y="${y + 104}" text-anchor="middle" fill="#eef3ff" font-size="14">${here ? p.name : 'Vacío'}</text>`;
   }).join('');
-  return `<svg viewBox="0 0 360 170" role="img" aria-label="Nave nodriza con ${pilots.length} pilotos">
-    <path d="M180 4 L232 60 L232 120 L206 150 L154 150 L128 120 L128 60 Z" fill="#56627f" stroke="#c3cee8" stroke-width="3"/>
+  return `<svg viewBox="0 0 360 370" role="img" aria-label="Nave nodriza con ${pilots.length} pilotos">
+    <path d="M180 6 L214 60 L214 320 L196 364 L164 364 L146 320 L146 60 Z" fill="#56627f" stroke="#c3cee8" stroke-width="3"/>
     <circle cx="180" cy="66" r="15" fill="#4ff0ff"/>${bays}</svg>`;
 }
 

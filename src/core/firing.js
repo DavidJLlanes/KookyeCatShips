@@ -13,7 +13,7 @@ export function fire(g, firing, dt) {
     if (w.duration) { ship.beam = w.duration(level); g.events.push({ type: 'laser' }); }
     for (const s of w.shots(level)) {
       const b = spawnBullet(g.bullets, ship.x + s.x, ship.y + s.y, s.vx, s.vy);
-      if (b) Object.assign(b, { damage: s.damage, kind: s.kind });
+      if (b) Object.assign(b, { damage: s.damage, kind: s.kind, pierce: s.pierce || 0, last: null });
     }
     if (id === 'central') g.events.push({ type: 'shot' });
   }

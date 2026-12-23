@@ -20,7 +20,7 @@ export function createHud({ onPause, onMute, onExit }) {
       set('score', String(game.score));
       let hp = 0, max = 0;
       for (const e of game.enemies.items) {
-        if (e.alive && ENEMIES[e.type].boss) { hp += e.hp; max += ENEMIES[e.type].hp; }
+        if (e.alive && ENEMIES[e.type].boss) { hp += e.hp; max += e.max; }
       }
       $('boss').hidden = !max;
       if (max) $('boss').value = hp / max;

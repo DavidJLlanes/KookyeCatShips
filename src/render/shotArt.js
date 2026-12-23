@@ -12,6 +12,7 @@ export const SHOT_ART = {
     glow(g, 16, 52, 12, [[0, '#fff'], [0.5, '#ffb347'], [1, 'rgba(255,100,0,0)']]);
     poly(g, [[16, 2], [23, 18], [23, 40], [30, 50], [2, 50], [9, 40], [9, 18]], '#e8eefc', '#ff8a2a', 2);
   }],
+  plasma: [64, 64, 30, 30, orb('#d98bff', 'rgba(150,40,255,0)')],
   orb: [32, 32, 16, 16, orb('#ff7ac8', 'rgba(255,30,130,0)')],
   needle: [32, 32, 13, 13, orb('#ffd24a', 'rgba(255,120,0,0)')],
   ring: [32, 32, 17, 17, orb('#c48bff', 'rgba(130,40,255,0)')],
@@ -25,7 +26,7 @@ export const SHOT_ART = {
   }],
 };
 export const PICKUP_STYLE = {
-  spread: ['#4dff9a', 'A'], missiles: ['#ff9a3c', 'M'], laser: ['#5fd8ff', 'L'], repair: ['#ff6f91', '+'],
+  spread: ['#4dff9a', 'A'], missiles: ['#ff9a3c', 'M'], laser: ['#5fd8ff', 'L'], repair: ['#ff6f91', '+'], plasma: ['#d98bff', 'P'],
 };
 
 export function paintPickup(g, [color, letter]) {

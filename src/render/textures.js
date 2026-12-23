@@ -4,6 +4,7 @@ import { bake, glow } from './canvas.js';
 import { paintFlame, paintStars, paintNebula } from './paint.js';
 import { ENEMY_ART } from './enemyArt.js';
 import { BOSS_ART } from './bossArt.js';
+import { STAGE_ART, STAGE_BOSS_ART } from './stageArt.js';
 import { SHOT_ART, PICKUP_STYLE, paintPickup } from './shotArt.js';
 
 async function shipTexture() {
@@ -21,8 +22,8 @@ export async function makeTextures() {
   return {
     ship: await shipTexture(),
     enemies: {
-      ...map(ENEMY_ART, (paint) => bake(128, 128, paint)),
-      ...map(BOSS_ART, (paint) => bake(256, 256, (g) => { g.scale(2, 2); paint(g); })),
+      ...map({ ...ENEMY_ART, ...STAGE_ART }, (paint) => bake(128, 128, paint)),
+      ...map({ ...BOSS_ART, ...STAGE_BOSS_ART }, (paint) => bake(256, 256, (g) => { g.scale(2, 2); paint(g); })),
     },
     shots: map(SHOT_ART, ([w, h, , , paint]) => bake(w, h, paint)),
     pickups: map(PICKUP_STYLE, (style) => bake(96, 96, (g) => paintPickup(g, style))),
