@@ -9,9 +9,12 @@ import { createQuality } from './core/quality.js';
 import { createGame } from './app/game.js';
 import { createStress } from './app/stress.js';
 import { createScene } from './app/scene.js';
+import { createScreens } from './app/screens.js';
 import { createPause } from './app/pause.js';
 import { startLoop } from './app/loop.js';
 import { createHud } from './ui/hud.js';
+import { createSynth } from './audio/synth.js';
+import { playEvents } from './audio/sfx.js';
 
 async function boot() {
   const host = document.getElementById('game');
@@ -21,18 +24,23 @@ async function boot() {
   const game = createGame(view.height);
   const stress = createStress();
   const quality = createQuality();
+  const synth = createSynth();
   const scene = createScene(view, textures, game, stress);
-  let hud;
-  const pause = createPause((on) => hud.setPaused(on));
-  hud = createHud({ onPause: pause.toggle, onStress: () => (stress.on = !stress.on) });
+  const screens = createScreens({ input, onRetry: () => { game.reset(); scene.clear(); } });
+  let hud, muted = false;
+  const pause = createPause((on) => hud.setPaused(on), () => !screens.blocking && !screens.end.open);
+  hud = createHud({ onPause: pause.toggle, onStress: () => (stress.on = !stress.on),
+    onMute: () => { synth.mute((muted = !muted)); return muted; } });
 
+  // Los navegadores solo dejan sonar tras un gesto del jugador
+  for (const type of ['pointerup', 'touchend', 'keydown']) addEventListener(type, synth.unlock);
   bindTouch(host, input);
   bindKeyboard(input, pause.toggle);
   addEventListener('resize', () => { view.resize(); game.resize(view.height); });
 
   startLoop({
-    poll: createGamepad(input, pause.toggle),
-    isPaused: () => pause.on,
+    poll: createGamepad(input, pause.toggle, undefined, screens.confirm),
+    isPaused: () => pause.on || screens.blocking,
     step(dt) {
       const intent = readIntent(input, view.scale);
       game.step(dt, intent);
@@ -42,8 +50,12 @@ async function boot() {
       if (input.source !== 'none') hud.hideHint();
       if (pause.on) { input.drag.x = 0; input.drag.y = 0; }
       else if (quality.frame(realDt)) scene.setQuality(quality.level);
+      const events = game.events.splice(0);
+      scene.events(events);
+      playEvents(synth, events);
       scene.draw(alpha, dt);
-      hud.update(quality);
+      screens.end.update(game, dt);
+      hud.update(quality, game);
     },
   });
 }

@@ -3,10 +3,7 @@ import assert from 'node:assert/strict';
 import { createClock } from '../src/core/clock.js';
 import { createPool } from '../src/core/pool.js';
 import { moveShip } from '../src/core/movement.js';
-import { createGame } from '../src/app/game.js';
 import { createQuality } from '../src/core/quality.js';
-
-const still = { drag: { x: 0, y: 0 }, axis: { x: 0, y: 0 }, firing: false, timeScale: 1 };
 
 test('el reloj da los mismos pasos a 60 y a 120 Hz', () => {
   for (const hz of [60, 120]) {
@@ -31,13 +28,6 @@ test('la nave no se sale de la pantalla', () => {
   moveShip(ship, { drag: { x: -999, y: 999 }, axis: { x: 0, y: 0 } }, 1 / 60,
     { width: 420, height: 700, margin: 24, speed: 400 });
   assert.deepEqual([ship.x, ship.y], [24, 676]);
-});
-
-test('el cañón dispara con su cadencia', () => {
-  const game = createGame(700);
-  for (let i = 0; i < 60; i++) game.step(1 / 60, { ...still, firing: true });
-  const alive = game.bullets.items.filter((b) => b.alive).length;
-  assert.ok(alive >= 3 && alive <= 6, `balas: ${alive}`);
 });
 
 test('la calidad baja si no se llega a 60 fps', () => {

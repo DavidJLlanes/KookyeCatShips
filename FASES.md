@@ -6,7 +6,7 @@
 - Nave inicial, control con un dedo y mando de Xbox, disparo y fondo en movimiento.
 - Lista cuando: vuela a 60 fps en tu móvil con la pantalla llena y el manejo te gusta.
 
-## Fase 2. Combate
+## Fase 2. Combate (hecha, pendiente de probar; incluye la viñeta 1)
 - Varios tipos de enemigo, armas y proyectiles; colisiones, daño, explosiones y sonido.
 - Mejoras de fuego visibles en la nave.
 - Lista cuando: una partida de 2 minutos es divertida.

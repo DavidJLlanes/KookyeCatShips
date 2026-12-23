@@ -7,16 +7,27 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <title>KookyeCat Ships</title>
   <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/comic.css">
 </head>
 <body>
   <main id="game"></main>
   <div id="hud">
     <output id="fps">-- fps</output>
-    <button id="stress" type="button" aria-pressed="false">Prueba de carga</button>
+    <button id="stress" type="button" aria-pressed="false">Carga</button>
+    <button id="mute" type="button" aria-pressed="false" aria-label="Silenciar">♪</button>
     <button id="pause" type="button" aria-label="Pausa">II</button>
   </div>
+  <div id="status"><span id="hull" aria-label="Casco"></span><span id="score" aria-label="Puntos"></span></div>
   <p id="hint">Toca y arrastra para volar.<br>Mando: joystick y A. Teclado: flechas y espacio.</p>
   <div id="paused" hidden><h1>Pausa</h1><button id="resume" type="button">Continuar</button></div>
+  <div id="comic" hidden>
+    <div class="panel"><div id="comic-art"></div><p id="comic-caption"></p><p id="comic-shout"></p></div>
+    <button id="comic-next" type="button">Toca para empezar</button>
+  </div>
+  <div id="end" hidden>
+    <h1 id="end-title"></h1><p id="end-score"></p>
+    <button id="retry" type="button">Jugar otra vez</button>
+  </div>
   <p id="error" role="alert" hidden></p>
   <script type="module" src="src/main.js"></script>
 </body>

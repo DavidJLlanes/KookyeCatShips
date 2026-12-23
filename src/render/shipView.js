@@ -1,8 +1,9 @@
-import { Container, Sprite } from '../../vendor/pixi.min.js';
+import { Container, Sprite, Graphics } from '../../vendor/pixi.min.js';
 import { BOX, CENTER, ENGINES } from '../ship/art.js';
 import { SHIP } from '../config/ship.js';
+import { createAttachments } from './attachments.js';
 
-/** La nave con sus llamas. Las mejoras futuras se añadirán como hijos de este contenedor. */
+/** La nave con sus llamas, sus piezas acopladas y el rayo. */
 export function createShipView(textures) {
   const root = new Container();
   const k = SHIP.width / BOX.w;
@@ -17,7 +18,11 @@ export function createShipView(textures) {
     f.position.set((e.x - CENTER.x) * k, (e.y - CENTER.y) * k);
     return f;
   });
-  root.addChild(...flames, body);
+  const extras = createAttachments();
+  const beam = new Graphics().rect(-9, -1000, 18, 960).fill({ color: 0x3aa8ff, alpha: 0.55 })
+    .rect(-3, -1000, 6, 960).fill(0xffffff);
+  beam.blendMode = 'add';
+  root.addChild(beam, ...flames, body, extras.root);
   let t = 0;
   return {
     root,
@@ -26,6 +31,11 @@ export function createShipView(textures) {
       root.position.set(ship.px + (ship.x - ship.px) * alpha, ship.py + (ship.y - ship.py) * alpha);
       const lean = Math.max(-1, Math.min(1, (ship.x - ship.px) / 6));
       root.scale.x += (1 - Math.abs(lean) * 0.18 - root.scale.x) * 0.2; // alabeo al girar
+      root.visible = ship.hull > 0;
+      root.alpha = ship.safe > 0 && Math.sin(t * 40) > 0 ? 0.35 : 1; // parpadea a salvo
+      beam.visible = ship.beam > 0;
+      beam.scale.x = 0.85 + Math.sin(t * 60) * 0.15;
+      extras.update(ship.weapons, dt);
       const boost = ship.y < ship.py ? 1.35 : 1;
       flames.forEach((f, i) => { f.width = 9; f.height = (24 + Math.sin(t * 45 + i) * 3) * boost; });
     },

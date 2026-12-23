@@ -20,6 +20,8 @@ Matamarcianos vertical para móviles. JavaScript con módulos ES y PixiJS (copia
 | `src/config/` | Valores y equilibrio |
 | `src/core/` | Reglas puras, sin DOM |
 | `src/ship/`, `src/weapons/` | Nave y un archivo por arma |
+| `src/enemies/`, `src/levels/` | Un archivo por enemigo y la misión como datos |
+| `src/fx/`, `src/audio/`, `src/story/` | Efectos, sonido y viñetas |
 | `src/input/` | Dedo, mando y teclado |
 | `src/render/` | Dibujo con PixiJS |
 | `src/app/` | Montaje: partida, escena, bucle y pausa |

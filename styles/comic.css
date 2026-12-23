@@ -1,0 +1,15 @@
+#comic, #end { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 14px; background: #04060ff2; z-index: 2; }
+#comic[hidden], #end[hidden] { display: none; }
+#end { background: #04060fcc; }
+.panel { position: relative; width: min(90vw, 50vh); aspect-ratio: 360 / 440; border: 5px solid #fff;
+  outline: 3px solid #000; transform: rotate(-1deg); overflow: hidden; animation: pop .5s ease-out; }
+#comic-art svg { display: block; width: 100%; height: 100%; }
+#comic-art { position: absolute; inset: 0; }
+#comic-caption { position: absolute; top: 0; left: 0; margin: 0; padding: 8px 12px; max-width: 80%;
+  background: #ffe27a; color: #14100a; border: 0 solid #000; border-width: 0 3px 3px 0; font-weight: 700; }
+#comic-shout { position: absolute; right: 8px; bottom: 12px; margin: 0; font: italic 900 40px system-ui, sans-serif;
+  color: #ff8a2a; -webkit-text-stroke: 2px #14100a; transform: rotate(-9deg); }
+#comic button, #end button { font-weight: 700; min-width: 180px; }
+@keyframes pop { from { transform: scale(.85) rotate(-4deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .panel { animation: none; } }
