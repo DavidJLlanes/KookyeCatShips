@@ -9,6 +9,13 @@
 - Proyecto estructurado por fases (ver FASES.md).
 - La carpeta `naves` del VPS aún no está creada.
 
+## Variedad
+- Diferentes enemigos, armas, proyectiles, etc.
+
+## Historia
+- Pantallas estilo cómic al empezar el juego y entre fase y fase (entendido como etapas del juego).
+- La historia: la propuesta al principio, "la ruta a casa" (nave perdida que vuelve a casa formando su flota).
+
 ## Modo principal (el primero que se hace)
 - Coger la idea del modo Viaje de https://github.com/DavidJLlanes/BestTetris, pero que no sea igual.
 
