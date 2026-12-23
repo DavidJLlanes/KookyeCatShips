@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#080b18">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>KookyeCat Ships</title>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <main id="game"></main>
+  <div id="hud">
+    <output id="fps">-- fps</output>
+    <button id="stress" type="button" aria-pressed="false">Prueba de carga</button>
+    <button id="pause" type="button" aria-label="Pausa">II</button>
+  </div>
+  <p id="hint">Toca y arrastra para volar.<br>Mando: joystick y A. Teclado: flechas y espacio.</p>
+  <div id="paused" hidden><h1>Pausa</h1><button id="resume" type="button">Continuar</button></div>
+  <p id="error" role="alert" hidden></p>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

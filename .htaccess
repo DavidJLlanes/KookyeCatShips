@@ -1,0 +1,9 @@
+# Ni el historial ni las pruebas se sirven por la web (Apache con AllowOverride All)
+RedirectMatch 404 "/\.git"
+RedirectMatch 404 "/tests/"
+<IfModule mod_headers.c>
+  Header set Cache-Control "no-cache"
+</IfModule>
+<IfModule mod_mime.c>
+  AddType text/javascript .mjs
+</IfModule>

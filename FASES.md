@@ -1,0 +1,37 @@
+# Fases del proyecto (6)
+
+## Fase 1. Prototipo de vuelo (hecha, pendiente de probar en tu móvil)
+- Estructura de carpetas y pruebas.
+- Motor: PixiJS, paso fijo, medidor de fps, calidad automática.
+- Nave inicial, control con un dedo y mando de Xbox, disparo y fondo en movimiento.
+- Lista cuando: vuela a 60 fps en tu móvil con la pantalla llena y el manejo te gusta.
+
+## Fase 2. Combate
+- Enemigos, colisiones, daño, explosiones y sonido.
+- Mejoras de fuego visibles en la nave.
+- Lista cuando: una partida de 2 minutos es divertida.
+
+## Fase 3. Primera etapa
+- Varias misiones y un jefe por partes.
+- Lista cuando: se puede jugar de principio a fin.
+
+## Fase 4. El viaje
+- Mapa con elección de rutas, taller, flota y progreso guardado.
+- Lista cuando: el progreso se conserva entre sesiones.
+
+## Fase 5. Acabado premium
+- Menús, transiciones, música, instalación en el móvil y juego sin conexión.
+- Lista cuando: se siente un juego terminado.
+
+## Fase 6. Más contenido
+- Nuevas etapas, enemigos, jefes y armas.
+
+## Despliegue (cuando la fase 1 esté en el repositorio)
+La carpeta `naves` no hace falta crearla: la crea `git clone`.
+
+    cd /var/www/djl.com.es
+    sudo git clone https://github.com/DavidJLlanes/KookyeCatShips.git naves
+
+Para actualizar:
+
+    cd /var/www/djl.com.es/naves && sudo git pull
