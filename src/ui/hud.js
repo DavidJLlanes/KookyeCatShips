@@ -4,16 +4,16 @@ import { ENEMIES } from '../enemies/registry.js';
 const $ = (id) => document.getElementById(id);
 const press = (id, fn) => $(id).addEventListener('click', (e) => { e.currentTarget.blur(); fn(e); });
 
-export function createHud({ onStress, onPause, onMute, onExit }) {
+export function createHud({ onPause, onMute, onExit }) {
   const shown = {};
   const set = (id, text) => { if (shown[id] !== text) $(id).textContent = shown[id] = text; };
-  press('stress', (e) => e.target.setAttribute('aria-pressed', onStress()));
   press('mute', (e) => e.target.setAttribute('aria-pressed', onMute()));
   press('pause', onPause);
   press('resume', onPause);
   press('exit', onExit);
   return {
-    update(quality, game) {
+    update(quality, game, showFps) {
+      $('fps').style.visibility = showFps ? 'visible' : 'hidden';
       set('fps', `${Math.round(quality.fps)} fps · ${LEVELS[quality.level].name}`);
       set('hull', '♥'.repeat(game.ship.hull) + '♡'.repeat(game.ship.maxHull - game.ship.hull) +
         (game.ship.shield ? ' ◈' : ''));

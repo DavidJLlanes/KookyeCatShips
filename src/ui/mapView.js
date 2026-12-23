@@ -10,9 +10,10 @@ const lines = () => NODES.flatMap((n) => n.next.map((id) => {
 })).join('');
 
 /** El mapa de la etapa: solo se puede saltar a los sistemas conectados. */
-export function createMapView({ onNode, onFleet, onStory }) {
+export function createMapView({ onNode, onFleet, onStory, onSettings }) {
   $('fleet').addEventListener('click', onFleet);
   $('story').addEventListener('click', onStory);
+  $('settings').addEventListener('click', onSettings);
   return {
     show(save) {
       const c = save.campaign, open = nextIds(c);

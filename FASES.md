@@ -20,7 +20,7 @@
 - Mapa con elección de rutas, taller, flota y progreso guardado.
 - Lista cuando: el progreso se conserva entre sesiones.
 
-## Fase 5. Acabado premium
+## Fase 5. Acabado premium (hecha, pendiente de probar)
 - Menús, transiciones, música, instalación en el móvil y juego sin conexión.
 - Lista cuando: se siente un juego terminado.
 

@@ -8,11 +8,10 @@ import { react } from '../fx/react.js';
 import { LEVELS } from '../config/quality.js';
 
 /** Monta las capas de dibujo en orden y las actualiza juntas. */
-export function createScene(view, textures, game, stress) {
+export function createScene(view, textures, game) {
   const sky = createStarfield(textures);
   const particles = createParticles(textures.spark);
   const layers = [
-    createBulletLayer(stress.pool, textures.shots),
     createPickupLayer(game.pickups, textures),
     createEnemyLayer(game.enemies, textures),
     createBulletLayer(game.bullets, textures.shots),
@@ -22,12 +21,14 @@ export function createScene(view, textures, game, stress) {
   const field = new Container(); // lo que se sacude
   field.addChild(...layers.map((l) => l.root), ship.root, particles.root, shots.root);
   view.world.addChild(sky.root, field);
-  let shake = 0;
+  let shake = 0, warp = 0;
   return {
     events(list) { shake = Math.max(shake, react(list, particles)); },
     clear: () => particles.clear(),
+    jump: () => { warp = 1; }, // las estrellas se aceleran al llegar
     draw(alpha, dt) {
-      sky.update(dt);
+      warp = Math.max(0, warp - dt);
+      sky.update(dt * (1 + warp * warp * 22));
       for (const l of layers) l.update(alpha);
       shots.update(alpha);
       ship.update(game.ship, alpha, dt);

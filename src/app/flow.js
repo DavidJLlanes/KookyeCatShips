@@ -4,20 +4,24 @@ import { createPanel } from '../ui/panel.js';
 import { createComic } from '../ui/comic.js';
 import { openNode } from '../screens/node.js';
 import { openFleet } from '../screens/fleet.js';
+import { openSettings } from '../screens/settings.js';
+import { showTitle } from '../ui/title.js';
+import { showBanner } from '../ui/banner.js';
 import { startMission, endMission, newVoyage } from './mission.js';
 import intro from '../story/intro.js';
 import outro from '../story/outro.js';
 
 /** Qué pantalla toca: historia, mapa, partida o resultado. */
-export function createFlow({ game, save, input, onStart }) {
-  let state = 'map', node = null, wait = 0;
+export function createFlow({ game, save, input, onStart, onSettings }) {
+  let state = 'title', node = null, wait = 0;
   const comic = createComic(), panel = createPanel();
-  const persist = () => writeSave(save);
+  const persist = () => { writeSave(save); onSettings(); };
   const clear = () => Object.assign(input, { touching: false, source: 'none', drag: { x: 0, y: 0 } });
   const map = createMapView({
     onNode: (n) => openNode(context(), n),
     onFleet: () => { map.hide(); openFleet(context()); },
     onStory: () => story(intro, 'intro', toMap),
+    onSettings: () => openSettings(context()),
   });
   const context = () => { map.hide(); return { panel, save, persist, done: toMap, play }; };
 
@@ -37,6 +41,7 @@ export function createFlow({ game, save, input, onStart }) {
     map.hide();
     panel.hide();
     startMission(game, save, node);
+    showBanner(node.name);
     onStart();
   }
   function finish() {
@@ -53,13 +58,12 @@ export function createFlow({ game, save, input, onStart }) {
     else { state = 'result'; show(); }
   }
 
-  if (save.seen.intro) toMap();
-  else story(intro, 'intro', toMap);
+  showTitle(() => (save.seen.intro ? toMap() : story(intro, 'intro', toMap)));
 
   return {
     get playing() { return state === 'playing'; },
     /** El juego se detiene en el mapa, sus ventanas y las viñetas. */
-    get blocking() { return state === 'map' || state === 'comic'; },
+    get blocking() { return state === 'map' || state === 'comic' || state === 'title'; },
     exit() { clear(); toMap(); },
     update(dt) {
       if (state !== 'playing' || game.status === 'play') return;

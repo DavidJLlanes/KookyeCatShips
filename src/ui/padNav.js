@@ -1,4 +1,4 @@
-const OVERLAYS = ['comic', 'panel', 'map', 'paused'];
+const OVERLAYS = ['title', 'comic', 'panel', 'map', 'paused'];
 
 /** Mueve el foco y pulsa botones de la pantalla abierta con el mando. */
 export function createPadNav(doc = document) {

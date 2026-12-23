@@ -24,6 +24,7 @@ Matamarcianos vertical para móviles. JavaScript con módulos ES y PixiJS (copia
 | `src/fx/`, `src/audio/`, `src/story/` | Efectos, sonido y viñetas |
 | `src/journey/`, `src/screens/` | Mapa, taller, pilotos y encuentros como datos; sus ventanas |
 | `src/storage/` | Progreso guardado en el dispositivo |
+| `src/pwa/`, `sw.js` | Instalación y juego sin conexión. Si añades un archivo: `npm run precache` |
 | `src/input/` | Dedo, mando y teclado |
 | `src/render/` | Dibujo con PixiJS |
 | `src/app/` | Montaje: partida, escena, bucle y pausa |
