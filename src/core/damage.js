@@ -1,7 +1,9 @@
 import { ENEMIES } from '../enemies/registry.js';
+import { isGuarded } from './enemies.js';
 import { INVULNERABLE } from '../config/combat.js';
 
 export function damageEnemy(g, e, amount) {
+  if (isGuarded(g, e)) return;
   const absorbed = Math.min(e.shield, amount);
   e.shield -= absorbed;
   e.hp -= amount - absorbed;

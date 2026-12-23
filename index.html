@@ -8,6 +8,7 @@
   <title>KookyeCat Ships</title>
   <link rel="stylesheet" href="styles/main.css">
   <link rel="stylesheet" href="styles/comic.css">
+  <link rel="stylesheet" href="styles/menu.css">
 </head>
 <body>
   <main id="game"></main>
@@ -19,14 +20,24 @@
   </div>
   <div id="status"><span id="hull" aria-label="Casco"></span><span id="score" aria-label="Puntos"></span></div>
   <p id="hint">Toca y arrastra para volar.<br>Mando: joystick y A. Teclado: flechas y espacio.</p>
-  <div id="paused" hidden><h1>Pausa</h1><button id="resume" type="button">Continuar</button></div>
+  <div id="paused" hidden><h1>Pausa</h1><button id="resume" type="button">Continuar</button><button id="exit" type="button">Salir a misiones</button></div>
+  <progress id="boss" max="1" value="1" aria-label="Vida del jefe" hidden></progress>
+  <div id="menu" hidden>
+    <h1>KookyeCat Ships</h1>
+    <p>Etapa 1 · La grieta</p>
+    <div id="missions"></div>
+    <button id="story" type="button">Ver la historia</button>
+  </div>
   <div id="comic" hidden>
     <div class="panel"><div id="comic-art"></div><p id="comic-caption"></p><p id="comic-shout"></p></div>
-    <button id="comic-next" type="button">Toca para empezar</button>
+    <button id="comic-next" type="button">Siguiente</button>
+    <button id="comic-skip" type="button">Saltar</button>
   </div>
   <div id="end" hidden>
-    <h1 id="end-title"></h1><p id="end-score"></p>
-    <button id="retry" type="button">Jugar otra vez</button>
+    <h1 id="end-title"></h1><p id="end-stars"></p><p id="end-score"></p>
+    <button id="next" type="button">Siguiente misión</button>
+    <button id="retry" type="button">Repetir</button>
+    <button id="to-menu" type="button">Misiones</button>
   </div>
   <p id="error" role="alert" hidden></p>
   <script type="module" src="src/main.js"></script>

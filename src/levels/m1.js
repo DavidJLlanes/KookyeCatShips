@@ -1,8 +1,8 @@
-/** Primera misión, unos dos minutos. `at` en segundos; `x` en unidades del mundo. */
-const row = (at, type, xs, gap = 0) => xs.map((x, i) => ({ at: at + i * gap, type, x }));
-const item = (at, pickup) => [{ at, pickup }];
+import { row, item, mission } from './waves.js';
 
-export default [
+/** Misión 1, unos dos minutos. */
+export default mission(
+
   ...row(2, 'fighter', [110, 210, 310], 0.5),
   ...row(8, 'fighter', [320, 250, 180, 110], 0.6),
   ...item(13, 'spread'),
@@ -22,4 +22,4 @@ export default [
   ...item(98, 'repair'),
   ...row(102, 'bomber', [130, 290], 3),
   ...row(108, 'fighter', [80, 340, 180, 240], 0.7),
-].sort((a, b) => a.at - b.at);
+);

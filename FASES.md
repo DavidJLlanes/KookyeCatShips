@@ -11,7 +11,7 @@
 - Mejoras de fuego visibles en la nave.
 - Lista cuando: una partida de 2 minutos es divertida.
 
-## Fase 3. Primera etapa
+## Fase 3. Primera etapa (hecha, pendiente de probar; incluye guardado local)
 - Cómic de introducción al empezar y cómic al terminar cada etapa.
 - Varias misiones y un jefe por partes.
 - Lista cuando: se puede jugar de principio a fin.

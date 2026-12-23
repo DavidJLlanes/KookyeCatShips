@@ -36,8 +36,9 @@ export const createEnemyLayer = (pool, textures) => layer(pool, () => {
   v.body.texture = textures.enemies[e.type];
   v.body.width = v.body.height = ENEMIES[e.type].radius * 2.5;
   v.body.tint = e.flash > 0 ? 0xff8080 : 0xffffff;
-  v.shield.visible = e.shield > 0;
-  v.shield.alpha = 0.35 + 0.5 * (e.shield / (ENEMIES[e.type].shield || 1));
+  v.shield.visible = e.shield > 0 || e.guarded;
+  v.shield.scale.set(ENEMIES[e.type].radius / 34);
+  v.shield.alpha = e.guarded ? 0.6 : 0.35 + 0.5 * (e.shield / (ENEMIES[e.type].shield || 1));
 });
 
 export const createPickupLayer = (pool, textures) => layer(pool, () => {

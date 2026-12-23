@@ -8,16 +8,17 @@ import { stepPickups } from '../core/pickups.js';
 import { resolveHits } from '../core/hits.js';
 import { stepLevel } from '../core/spawner.js';
 import { createShip } from '../ship/state.js';
-import level from '../levels/first.js';
+import { MISSIONS } from '../levels/index.js';
 import { SHIP } from '../config/ship.js';
 import { WORLD_W } from '../config/world.js';
 
 const pool = (n) => createPool(n, () => ({}));
 
 /** Estado de la partida y su paso de simulación, sin nada de dibujo. */
-export function createGame(height) {
-  const game = { height, level, bullets: pool(220), shots: pool(300), enemies: pool(32), pickups: pool(6), events: [] };
-  game.reset = () => {
+export function createGame(height, mission = MISSIONS[0]) {
+  const game = { height, level: mission.waves, bullets: pool(220), shots: pool(300), enemies: pool(32), pickups: pool(6), events: [] };
+  game.reset = (next) => {
+    if (next) game.level = next.waves;
     for (const p of [game.bullets, game.shots, game.enemies, game.pickups]) p.items.forEach(p.free);
     game.events.length = 0;
     Object.assign(game, { ship: createShip(game.height), time: 0, next: 0, score: 0, status: 'play' });

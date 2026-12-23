@@ -16,6 +16,9 @@
 - Pantallas estilo cómic al empezar el juego y entre fase y fase (entendido como etapas del juego).
 - La historia: la propuesta al principio, "la ruta a casa" (nave perdida que vuelve a casa formando su flota).
 
+## Guardado
+- El progreso se guarda en local.
+
 ## Modo principal (el primero que se hace)
 - Coger la idea del modo Viaje de https://github.com/DavidJLlanes/BestTetris, pero que no sea igual.
 

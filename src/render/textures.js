@@ -3,6 +3,7 @@ import { SHIP } from '../config/ship.js';
 import { bake, glow } from './canvas.js';
 import { paintFlame, paintStars, paintNebula } from './paint.js';
 import { ENEMY_ART } from './enemyArt.js';
+import { BOSS_ART } from './bossArt.js';
 import { SHOT_ART, PICKUP_STYLE, paintPickup } from './shotArt.js';
 
 async function shipTexture() {
@@ -19,7 +20,10 @@ const map = (obj, fn) => Object.fromEntries(Object.entries(obj).map(([k, v]) => 
 export async function makeTextures() {
   return {
     ship: await shipTexture(),
-    enemies: map(ENEMY_ART, (paint) => bake(128, 128, paint)),
+    enemies: {
+      ...map(ENEMY_ART, (paint) => bake(128, 128, paint)),
+      ...map(BOSS_ART, (paint) => bake(256, 256, (g) => { g.scale(2, 2); paint(g); })),
+    },
     shots: map(SHOT_ART, ([w, h, , , paint]) => bake(w, h, paint)),
     pickups: map(PICKUP_STYLE, (style) => bake(96, 96, (g) => paintPickup(g, style))),
     spark: bake(32, 32, (g) => glow(g, 16, 16, 16, [[0, '#fff'], [0.4, '#ffc46b'], [1, 'rgba(255,90,20,0)']])),

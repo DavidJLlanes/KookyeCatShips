@@ -1,8 +1,8 @@
-#comic, #end { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center;
+#comic, #end, #menu { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center;
   justify-content: center; gap: 14px; background: #04060ff2; z-index: 2; }
-#comic[hidden], #end[hidden] { display: none; }
+#comic[hidden], #end[hidden], #menu[hidden] { display: none; }
 #end { background: #04060fcc; }
-.panel { position: relative; width: min(90vw, 50vh); aspect-ratio: 360 / 440; border: 5px solid #fff;
+.panel { position: relative; width: min(90vw, 46vh); aspect-ratio: 360 / 440; border: 5px solid #fff;
   outline: 3px solid #000; transform: rotate(-1deg); overflow: hidden; animation: pop .5s ease-out; }
 #comic-art svg { display: block; width: 100%; height: 100%; }
 #comic-art { position: absolute; inset: 0; }

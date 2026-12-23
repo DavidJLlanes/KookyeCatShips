@@ -23,5 +23,11 @@ export const PATTERNS = {
       shoot(g, 'ring', e.x, e.y, Math.cos(a) * 155, Math.sin(a) * 155, 6);
     }
   },
+  spiral(g, e) {
+    for (let i = 0; i < 5; i++) {
+      const a = (i / 5) * Math.PI * 2 + e.t * 1.3;
+      shoot(g, 'ring', e.x, e.y, Math.cos(a) * 165, Math.sin(a) * 165, 6);
+    }
+  },
   mine(g, e) { shoot(g, 'mine', e.x, e.y, 0, 60, 11); },
 };

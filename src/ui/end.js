@@ -1,26 +1,19 @@
 const $ = (id) => document.getElementById(id);
 
-/** Pantalla de victoria o derrota; aparece un momento después para ver la explosión. */
-export function createEnd(onRetry) {
-  let wait = 0;
-  const api = {
-    get open() { return !$('end').hidden; },
-    retry() {
-      if (!api.open) return;
-      $('end').hidden = true;
-      wait = 0;
-      onRetry();
-    },
-    update(game, dt) {
-      if (game.status === 'play' || api.open) return;
-      wait += dt;
-      if (wait < 1.4) return;
-      $('end-title').textContent = game.status === 'won' ? 'Misión cumplida' : 'Nave destruida';
-      $('end-score').textContent = `Puntos: ${game.score}`;
+/** Pantalla de victoria o derrota. */
+export function createEnd({ onNext, onRetry, onMenu }) {
+  const hide = (fn) => () => { $('end').hidden = true; fn(); };
+  $('next').addEventListener('click', hide(onNext));
+  $('retry').addEventListener('click', hide(onRetry));
+  $('to-menu').addEventListener('click', hide(onMenu));
+  return {
+    show({ won, score, stars, hasNext }) {
+      $('end-title').textContent = won ? 'Misión cumplida' : 'Nave destruida';
+      $('end-stars').textContent = won ? '★'.repeat(stars) + '☆'.repeat(3 - stars) : '';
+      $('end-score').textContent = `Puntos: ${score}`;
+      $('next').hidden = !(won && hasNext);
       $('end').hidden = false;
-      $('retry').focus({ preventScroll: true });
+      $(won && hasNext ? 'next' : 'retry').focus({ preventScroll: true });
     },
   };
-  $('retry').addEventListener('click', api.retry);
-  return api;
 }
