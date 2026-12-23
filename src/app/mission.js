@@ -5,7 +5,7 @@ import { finishMission, loadout, freshCampaign, maxHull } from '../core/campaign
 import { starsFor, record } from '../core/progress.js';
 
 export function startMission(game, save, node) {
-  game.reset(MISSIONS.find((m) => m.id === node.mission), loadout(save.campaign), STAGES[save.campaign.stage || 0].tough);
+  game.reset(MISSIONS.find((m) => m.id === node.mission), loadout(save.campaign), STAGES[save.campaign.stage || 0]);
 }
 
 /** Apunta el resultado y devuelve lo que hay que contar al jugador. */

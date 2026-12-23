@@ -67,6 +67,7 @@ const FILES = [
   "src/journey/stages.js",
   "src/journey/upgrades.js",
   "src/levels/index.js",
+  "src/levels/intensify.js",
   "src/levels/m1.js",
   "src/levels/m2.js",
   "src/levels/m3.js",

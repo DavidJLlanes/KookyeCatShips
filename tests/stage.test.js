@@ -40,3 +40,9 @@ test('el plasma atraviesa y el cristal se parte', () => {
   damageEnemy(g, c, 99);
   assert.equal(g.enemies.items.filter((e) => e.alive && e.type === 'splinter').length, 3);
 });
+
+test('con la pantalla vacía la siguiente oleada no se hace esperar', () => {
+  const g = createGame(700, { waves: [{ at: 40, type: 'fighter', x: 210 }] });
+  for (let i = 0; i < 60; i++) g.step(1 / 60, { drag: { x: 0, y: 0 }, axis: { x: 0, y: 0 }, firing: false, timeScale: 1 });
+  assert.ok(g.enemies.items.some((e) => e.alive));
+});

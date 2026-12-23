@@ -13,7 +13,7 @@ export function spawnEnemy(g, type, x) {
   const e = g.enemies.take();
   if (!e) return null;
   return Object.assign(e, { type, x, y: -40, px: x, py: -40, baseX: x, vx: 0, vy: 0, t: 0, locked: false,
-    hp: spec.hp * g.tough, max: spec.hp * g.tough, dir: 0, shield: spec.shield || 0, cool: spec.every * 0.6, volley: 0, flash: 0,
+    hp: spec.hp * g.tough, max: spec.hp * g.tough, dir: 0, shield: spec.shield || 0, cool: spec.every * 0.6 * g.haste, volley: 0, flash: 0,
     side: null, guarded: false });
 }
 
@@ -33,7 +33,7 @@ export function stepEnemies(g, dt) {
     if (!gun.every || e.y < 20 || e.y > g.height * 0.7) continue;
     e.cool -= dt;
     if (e.cool > 0) continue;
-    e.cool = gun.every;
+    e.cool = gun.every * g.haste;
     const pattern = gun.alternate && e.volley++ % 2 ? gun.alternate : gun.pattern;
     PATTERNS[pattern](g, e);
   }

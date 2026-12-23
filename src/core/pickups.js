@@ -4,7 +4,9 @@ import { WORLD_W } from '../config/world.js';
 
 export function dropPickup(g, kind) {
   const p = g.pickups.take();
-  if (p) Object.assign(p, { kind, x: WORLD_W / 2, y: -20, px: WORLD_W / 2, py: -20, t: 0 });
+  if (!p) return;
+  const y = -20 - 60 * g.pickups.items.filter((o) => o.alive && o !== p && o.y < 40).length; // en fila, no encimados
+  Object.assign(p, { kind, x: WORLD_W / 2, y, px: WORLD_W / 2, py: y, t: 0 });
 }
 
 export function applyPickup(ship, kind) {
